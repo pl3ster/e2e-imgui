@@ -1,0 +1,346 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aegis — Obsidian &amp; Ice Cyan</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="1b8bef0fbd2de27f===../../design-systems/obsidian-cyan/tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#38BDF8',
+        'success': '#22C55E',
+        'on-success': '#052E16',
+        'warning': '#F59E0B',
+        'on-warning': '#451A03',
+        'dark-primary': '#8ED5FF',
+        'dark-on-primary': '#00354A',
+        'dark-primary-container': '#38BDF8',
+        'dark-on-primary-container': '#004965',
+        'dark-secondary': '#A4CCE6',
+        'dark-on-secondary': '#023449',
+        'dark-secondary-container': '#214B61',
+        'dark-on-secondary-container': '#92BAD4',
+        'dark-tertiary': '#FFC176',
+        'dark-on-tertiary': '#472A00',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0F1418',
+        'dark-on-background': '#DEE3E8',
+        'dark-surface': '#0F1418',
+        'dark-surface-container-lowest': '#0A0F12',
+        'dark-surface-container-low': '#171C20',
+        'dark-surface-container': '#1B2024',
+        'dark-surface-container-high': '#252B2E',
+        'dark-surface-container-highest': '#303539',
+        'dark-on-surface': '#DEE3E8',
+        'dark-on-surface-variant': '#BDC8D1',
+        'dark-outline': '#87929A',
+        'dark-outline-variant': '#3E484F',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-dark-background text-dark-on-background font-body antialiased selection:bg-dark-primary selection:text-dark-on-primary">
+
+  <main class="min-h-screen w-full bg-dark-surface flex items-center justify-center p-page-margin pb-24 relative overflow-hidden">
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 opacity-20" style="background-image: radial-gradient(#3E484F 1px, transparent 1px); background-size: 24px 24px;"></div>
+
+    <!-- Centered Floating Window: Left Sidebar + Single Clean Content Column -->
+    <section aria-label="Aegis Sidebar Minimalist Overlay" class="relative z-10 w-full max-w-2xl rounded-md bg-dark-surface-container-low border border-dark-outline-variant shadow-2xl overflow-hidden grid grid-cols-1 md:grid-cols-[192px_1fr]">
+
+      <!-- Left Navigation Rail -->
+      <aside class="bg-dark-surface-container-lowest border-b md:border-b-0 md:border-r border-dark-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-lg">
+          <!-- Brand -->
+          <div class="flex items-center gap-gutter-sm px-gutter-sm">
+            <span class="material-symbols-outlined text-[20px] text-dark-primary" aria-hidden="true">terminal</span>
+            <h1 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface tracking-tight">AEGIS.UI</h1>
+          </div>
+
+          <!-- Vertical Tabs -->
+          <nav role="tablist" aria-orientation="vertical" aria-label="Overlay sections" class="flex flex-row md:flex-col gap-gutter-xs">
+            <button role="tab" id="tab-aim" aria-selected="true" aria-controls="panel-aim" tabindex="0" data-tab-target="panel-aim" class="flex items-center gap-gutter-sm w-full px-gutter-md py-gutter-sm rounded bg-dark-primary text-dark-on-primary font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">my_location</span>
+              <span data-design-text-token="label-lg">Aim</span>
+            </button>
+            <button role="tab" id="tab-visuals" aria-selected="false" aria-controls="panel-visuals" tabindex="-1" data-tab-target="panel-visuals" class="flex items-center gap-gutter-sm w-full px-gutter-md py-gutter-sm rounded text-dark-on-surface-variant font-label text-label-lg hover:text-dark-on-surface hover:bg-dark-surface-container-high transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+              <span data-design-text-token="label-lg">Visuals</span>
+            </button>
+            <button role="tab" id="tab-misc" aria-selected="false" aria-controls="panel-misc" tabindex="-1" data-tab-target="panel-misc" class="flex items-center gap-gutter-sm w-full px-gutter-md py-gutter-sm rounded text-dark-on-surface-variant font-label text-label-lg hover:text-dark-on-surface hover:bg-dark-surface-container-high transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+              <span data-design-text-token="label-lg">Misc</span>
+            </button>
+            <button role="tab" id="tab-config" aria-selected="false" aria-controls="panel-config" tabindex="-1" data-tab-target="panel-config" class="flex items-center gap-gutter-sm w-full px-gutter-md py-gutter-sm rounded text-dark-on-surface-variant font-label text-label-lg hover:text-dark-on-surface hover:bg-dark-surface-container-high transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">save</span>
+              <span data-design-text-token="label-lg">Config</span>
+            </button>
+          </nav>
+        </div>
+
+        <!-- Profile Switcher at Bottom of Rail -->
+        <div class="flex flex-col gap-gutter-xs pt-gutter-md border-t border-dark-outline-variant">
+          <span data-design-text-token="label-sm" class="font-mono text-label-sm text-dark-outline uppercase px-gutter-xs">Game Profile</span>
+          <label for="game-profile" class="sr-only">Game Profile</label>
+          <select id="game-profile" class="w-full rounded bg-dark-surface-container-high border border-dark-outline-variant px-gutter-sm py-gutter-xs font-mono text-mono-md text-dark-primary focus:outline-none focus:border-dark-primary focus-visible:ring-2 focus-visible:ring-dark-primary cursor-pointer">
+            <option value="CS:GO" selected>CS:GO</option>
+            <option value="Rust">Rust</option>
+            <option value="Apex Legends">Apex Legends</option>
+            <option value="PUBG">PUBG</option>
+            <option value="GTA V / VI">GTA V / VI</option>
+          </select>
+        </div>
+      </aside>
+
+      <!-- Right Single-Column Control Area -->
+      <div class="flex flex-col justify-between">
+        <!-- Minimal Header -->
+        <header class="flex items-center justify-between px-gutter-xl py-gutter-md border-b border-dark-outline-variant">
+          <span id="section-title" data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Aim Assist</span>
+          <div class="flex items-center gap-gutter-sm">
+            <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded bg-dark-surface-container-high border border-dark-outline-variant font-mono text-label-sm text-dark-on-surface-variant">INS</span>
+            <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Hide overlay" class="inline-flex items-center justify-center w-8 h-8 rounded bg-dark-surface-container-high text-dark-on-surface-variant border border-dark-outline-variant hover:text-dark-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Panels -->
+        <div class="p-gutter-xl flex-1">
+          <!-- AIM PANEL -->
+          <div role="tabpanel" id="panel-aim" aria-labelledby="tab-aim" tabindex="0" class="flex flex-col gap-gutter-sm p-gutter-md rounded bg-dark-surface-container border border-dark-outline-variant">
+            <label data-component-id="toggle-label" data-component-type="toggle" data-component-variant="with-label" class="flex items-center justify-between px-gutter-sm py-gutter-xs rounded cursor-pointer hover:bg-dark-surface-container-high transition-colors duration-state-change">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface">Enable Aimbot</span>
+              <button type="button" role="switch" aria-checked="true" class="relative inline-flex h-5 w-9 shrink-0 items-center rounded-full bg-dark-primary transition-colors duration-state-change">
+                <span class="pointer-events-none inline-block h-3.5 w-3.5 translate-x-4 rounded-full bg-dark-on-primary transition-transform duration-state-change"></span>
+              </button>
+            </label>
+
+            <label data-component-id="toggle-label" data-component-type="toggle" data-component-variant="with-label" class="flex items-center justify-between px-gutter-sm py-gutter-xs rounded cursor-pointer hover:bg-dark-surface-container-high transition-colors duration-state-change">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface">Recoil Control (RCS)</span>
+              <button type="button" role="switch" aria-checked="true" class="relative inline-flex h-5 w-9 shrink-0 items-center rounded-full bg-dark-primary transition-colors duration-state-change">
+                <span class="pointer-events-none inline-block h-3.5 w-3.5 translate-x-4 rounded-full bg-dark-on-primary transition-transform duration-state-change"></span>
+              </button>
+            </label>
+
+            <label data-component-id="toggle-label" data-component-type="toggle" data-component-variant="with-label" class="flex items-center justify-between px-gutter-sm py-gutter-xs rounded cursor-pointer hover:bg-dark-surface-container-high transition-colors duration-state-change">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface">Visibility Check</span>
+              <button type="button" role="switch" aria-checked="true" class="relative inline-flex h-5 w-9 shrink-0 items-center rounded-full bg-dark-primary transition-colors duration-state-change">
+                <span class="pointer-events-none inline-block w-3.5 h-3.5 translate-x-4 rounded-full bg-dark-on-primary transition-transform duration-state-change"></span>
+              </button>
+            </label>
+
+            <div class="pt-gutter-xs border-t border-dark-outline-variant flex flex-col gap-gutter-sm">
+              <label data-component-id="slider-continuous" data-component-type="slider" data-component-variant="continuous" class="flex flex-col gap-gutter-xs px-gutter-sm py-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface">Aimbot FOV</span>
+                  <span data-design-text-token="mono-md" class="slider-value font-mono text-mono-md text-dark-primary tabular-nums" data-suffix="°">8.5°</span>
+                </div>
+                <input type="range" min="1" max="30" value="8.5" step="0.5" class="w-full h-1.5 rounded-full appearance-none bg-dark-surface-container-highest accent-dark-primary cursor-pointer">
+              </label>
+
+              <label data-component-id="slider-continuous" data-component-type="slider" data-component-variant="continuous" class="flex flex-col gap-gutter-xs px-gutter-sm py-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface">Smoothness</span>
+                  <span data-design-text-token="mono-md" class="slider-value font-mono text-mono-md text-dark-primary tabular-nums" data-suffix>4.2</span>
+                </div>
+                <input type="range" min="1" max="15" value="4.2" step="0.2" class="w-full h-1.5 rounded-full appearance-none bg-dark-surface-container-highest accent-dark-primary cursor-pointer">
+              </label>
+            </div>
+          </div>
+
+          <!-- VISUALS PANEL -->
+          <div role="tabpanel" id="panel-visuals" aria-labelledby="tab-visuals" tabindex="0" hidden class="flex flex-col gap-gutter-sm p-gutter-md rounded bg-dark-surface-container border border-dark-outline-variant">
+            <label data-component-id="toggle-label" data-component-type="toggle" data-component-variant="with-label" class="flex items-center justify-between px-gutter-sm py-gutter-xs rounded cursor-pointer hover:bg-dark-surface-container-high transition-colors duration-state-change">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface">2D Box ESP</span>
+              <button type="button" role="switch" aria-checked="true" class="relative inline-flex h-5 w-9 shrink-0 items-center rounded-full bg-dark-primary transition-colors duration-state-change">
+                <span class="pointer-events-none inline-block h-3.5 w-3.5 translate-x-4 rounded-full bg-dark-on-primary transition-transform duration-state-change"></span>
+              </button>
+            </label>
+            <label data-component-id="toggle-label" data-component-type="toggle" data-component-variant="with-label" class="flex items-center justify-between px-gutter-sm py-gutter-xs rounded cursor-pointer hover:bg-dark-surface-container-high transition-colors duration-state-change">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface">Health &amp; Armor Bar</span>
+              <button type="button" role="switch" aria-checked="true" class="relative inline-flex h-5 w-9 shrink-0 items-center rounded-full bg-dark-primary transition-colors duration-state-change">
+                <span class="pointer-events-none inline-block h-3.5 w-3.5 translate-x-4 rounded-full bg-dark-on-primary transition-transform duration-state-change"></span>
+              </button>
+            </label>
+            <label data-component-id="slider-discrete" data-component-type="slider" data-component-variant="discrete" class="flex flex-col gap-gutter-xs px-gutter-sm py-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface">Max Render Distance</span>
+                <span data-design-text-token="mono-md" class="slider-value font-mono text-mono-md text-dark-primary tabular-nums" data-suffix="m">250m</span>
+              </div>
+              <input type="range" min="50" max="500" value="250" step="50" class="w-full h-1.5 rounded-full appearance-none bg-dark-surface-container-highest accent-dark-primary cursor-pointer">
+            </label>
+          </div>
+
+          <!-- MISC PANEL -->
+          <div role="tabpanel" id="panel-misc" aria-labelledby="tab-misc" tabindex="0" hidden class="flex flex-col gap-gutter-md">
+            <label data-component-id="toggle-label" data-component-type="toggle" data-component-variant="with-label" class="flex items-center justify-between px-gutter-md py-gutter-sm rounded bg-dark-surface-container border border-dark-outline-variant cursor-pointer">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface">Auto Bunnyhop</span>
+              <button type="button" role="switch" aria-checked="true" class="relative inline-flex h-5 w-9 shrink-0 items-center rounded-full bg-dark-primary transition-colors duration-state-change">
+                <span class="pointer-events-none inline-block h-3.5 w-3.5 translate-x-4 rounded-full bg-dark-on-primary transition-transform duration-state-change"></span>
+              </button>
+            </label>
+            <label data-component-id="toggle-description" data-component-type="toggle" data-component-variant="with-description" class="flex items-center justify-between px-gutter-md py-gutter-sm rounded bg-dark-surface-container border border-dark-outline-variant cursor-pointer">
+              <div class="flex flex-col gap-0.5">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface">Stream Proof</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Hide overlay from screen capture.</span>
+              </div>
+              <button type="button" role="switch" aria-checked="true" class="relative inline-flex h-5 w-9 shrink-0 items-center rounded-full bg-dark-primary transition-colors duration-state-change">
+                <span class="pointer-events-none inline-block h-3.5 w-3.5 translate-x-4 rounded-full bg-dark-on-primary transition-transform duration-state-change"></span>
+              </button>
+            </label>
+          </div>
+
+          <!-- CONFIG PANEL -->
+          <div role="tabpanel" id="panel-config" aria-labelledby="tab-config" tabindex="0" hidden class="flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="px-gutter-lg py-gutter-sm rounded bg-dark-primary text-dark-on-primary font-label text-label-lg hover:bg-dark-secondary">
+                <span data-design-text-token="label-lg">Load Config</span>
+              </button>
+              <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="px-gutter-lg py-gutter-sm rounded bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant font-label text-label-lg hover:bg-dark-surface-container-highest">
+                <span data-design-text-token="label-lg">Save Preset</span>
+              </button>
+              <button data-component-id="button-destructive" data-component-type="button" data-component-variant="destructive" type="button" class="px-gutter-lg py-gutter-sm rounded bg-dark-error-container text-dark-on-error-container font-label text-label-lg hover:opacity-90">
+                <span data-design-text-token="label-lg">Unload Menu</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Subtle Footer -->
+        <footer class="flex items-center justify-between px-gutter-xl py-gutter-sm bg-dark-surface-container-lowest border-t border-dark-outline-variant">
+          <span data-design-text-token="label-sm" class="font-mono text-label-sm text-dark-outline">AEGIS v2.4</span>
+          <span id="status-message" data-design-text-token="label-sm" class="font-mono text-label-sm text-dark-on-surface-variant tabular-nums">CS:GO · READY</span>
+        </footer>
+      </div>
+    </section>
+
+    <aside aria-label="Live Session Telemetry" class="fixed bottom-6 left-6 z-20 inline-flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-full bg-dark-surface-container/90 backdrop-blur-md border border-dark-outline-variant">
+      <span class="inline-block w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+      <span id="telemetry-readout" data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-on-surface tabular-nums">144 FPS · 18ms · CS:GO</span>
+    </aside>
+  </main>
+
+  <script>
+    (function () {
+      const titles = { 'panel-aim': 'Aim Assist', 'panel-visuals': 'Visuals & ESP', 'panel-misc': 'Misc & Safety', 'panel-config': 'Config Presets' };
+      const sectionTitle = document.getElementById('section-title');
+      const tabs = document.querySelectorAll('[role="tab"]');
+      const panels = document.querySelectorAll('[role="tabpanel"]');
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          tabs.forEach((t) => {
+            t.setAttribute('aria-selected', 'false'); t.setAttribute('tabindex', '-1');
+            t.classList.remove('bg-dark-primary', 'text-dark-on-primary');
+            t.classList.add('text-dark-on-surface-variant');
+          });
+          panels.forEach((p) => p.setAttribute('hidden', ''));
+          tab.setAttribute('aria-selected', 'true'); tab.setAttribute('tabindex', '0');
+          tab.classList.add('bg-dark-primary', 'text-dark-on-primary');
+          tab.classList.remove('text-dark-on-surface-variant');
+          const id = tab.getAttribute('data-tab-target');
+          const p = document.getElementById(id);
+          if (p) p.removeAttribute('hidden');
+          if (sectionTitle && titles[id]) sectionTitle.textContent = titles[id];
+        });
+      });
+      document.querySelectorAll('[role="switch"]').forEach((sw) => {
+        sw.addEventListener('click', (e) => {
+          e.preventDefault();
+          const next = sw.getAttribute('aria-checked') !== 'true';
+          sw.setAttribute('aria-checked', String(next));
+          const thumb = sw.querySelector('span');
+          sw.classList.toggle('bg-dark-primary', next);
+          sw.classList.toggle('bg-dark-surface-container-highest', !next);
+          sw.classList.toggle('border', !next);
+          sw.classList.toggle('border-dark-outline-variant', !next);
+          if (thumb) {
+            thumb.classList.toggle('translate-x-4', next);
+            thumb.classList.toggle('bg-dark-on-primary', next);
+            thumb.classList.toggle('translate-x-0.5', !next);
+            thumb.classList.toggle('bg-dark-on-surface-variant', !next);
+          }
+        });
+      });
+      document.querySelectorAll('input[type="range"]').forEach((r) => {
+        r.addEventListener('input', () => {
+          const out = r.closest('label')?.querySelector('.slider-value');
+          if (out) out.textContent = r.value + (out.getAttribute('data-suffix') || '');
+        });
+      });
+      const sel = document.getElementById('game-profile');
+      if (sel) {
+        sel.addEventListener('change', () => {
+          document.getElementById('status-message').textContent = sel.value.toUpperCase() + ' · READY';
+          document.getElementById('telemetry-readout').textContent = '144 FPS · 18ms · ' + sel.value;
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
