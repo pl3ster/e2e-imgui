@@ -428,6 +428,9 @@ bool SliderRow(const char* id, const char* label, float* value, float min, float
             assign(snap(lo + fraction * range));
         }
         if (state.focused && range > 0.0f && !state.held) {
+            // Sliders own Home/End while focused so ImGui navigation does not jump focus to the first or last item.
+            ImGui::SetKeyOwner(ImGuiKey_Home, state.id);
+            ImGui::SetKeyOwner(ImGuiKey_End, state.id);
             float next = *value;
             bool touched = false;
             if (ImGui::IsKeyPressed(ImGuiKey_Home, false)) {

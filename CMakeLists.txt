@@ -20,6 +20,7 @@ add_library(aegis_imgui STATIC
     src/draw.cpp
     src/icons.cpp
     src/widgets.cpp
+    src/menu.cpp
     src/fonts_data.cpp
 )
 target_include_directories(aegis_imgui PUBLIC include)
