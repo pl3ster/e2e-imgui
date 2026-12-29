@@ -1,0 +1,9 @@
+build/
+out/
+config/aegis-demo.json
+*.user
+.vs/
+__pycache__/
+*.pyc
+docs/screenshots/tmp/
+.superpowers/
