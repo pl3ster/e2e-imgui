@@ -1,0 +1,14 @@
+client (1280, 1024) extra (16, 39) origin (8, 31) screen (1920, 1080)
+foreground: True
+saved: {'aimbot': False, 'fov': 15.5, 'smoothness': 4.2, 'streamProof': False, 'activeProfile': 'csgo', 'menuToggleKey': 45}
+loaded+saved: {'aimbot': False, 'fov': 15.5, 'streamProof': False}
+menuToggleKey after F1: 112 after Insert: 45 alive while hidden: True
+resize (640, 900) -> (640, 900) alive True
+resize (640, 600) -> (640, 600) alive True
+resize (440, 640) -> (440, 640) alive True
+resize (360, 560) -> (360, 560) alive True
+resize (1280, 1024) -> (1280, 1024) alive True
+minimize alive: True restored client: (1280, 1024)
+aimbot after post-sweep toggle: True
+exit code: 0
+PASS interactive smoke

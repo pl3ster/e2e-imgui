@@ -1,0 +1,127 @@
+Test project E:/cheat/e2e-imgui/build
+      Start  1: Initialize loads the Aegis font roles at the chosen scale
+ 1/61 Test  #1: Initialize loads the Aegis font roles at the chosen scale .....................................   Passed    0.02 sec
+      Start  2: Initialize scales font roles at 1.5x
+ 2/61 Test  #2: Initialize scales font roles at 1.5x ..........................................................   Passed    0.02 sec
+      Start  3: Initialize clamps uiScale to the supported range
+ 3/61 Test  #3: Initialize clamps uiScale to the supported range ..............................................   Passed    0.03 sec
+      Start  4: layout matches the 1280x1024 Obsidian and Ice Cyan reference
+ 4/61 Test  #4: layout matches the 1280x1024 Obsidian and Ice Cyan reference ..................................   Passed    0.01 sec
+      Start  5: layout selects the responsive mode and window rect across viewports
+ 5/61 Test  #5: layout selects the responsive mode and window rect across viewports ...........................   Passed    0.01 sec
+      Start  6: StackedRow at 640x900 matches the measured stacked reference
+ 6/61 Test  #6: StackedRow at 640x900 matches the measured stacked reference ..................................   Passed    0.01 sec
+      Start  7: short stacked viewports clamp height and compute scroll range
+ 7/61 Test  #7: short stacked viewports clamp height and compute scroll range .................................   Passed    0.01 sec
+      Start  8: StackedGrid tiles tabs in two rows
+ 8/61 Test  #8: StackedGrid tiles tabs in two rows ............................................................   Passed    0.01 sec
+      Start  9: scale parity at 1.5x matches the 1280x1024 logical layout
+ 9/61 Test  #9: scale parity at 1.5x matches the 1280x1024 logical layout .....................................   Passed    0.01 sec
+      Start 10: zero and tiny viewports produce finite non-negative rects
+10/61 Test #10: zero and tiny viewports produce finite non-negative rects .....................................   Passed    0.01 sec
+      Start 11: TabContentHeight matches the reference content heights
+11/61 Test #11: TabContentHeight matches the reference content heights ........................................   Passed    0.01 sec
+      Start 12: explicit window placement is clamped inside the viewport
+12/61 Test #12: explicit window placement is clamped inside the viewport ......................................   Passed    0.01 sec
+      Start 13: Center and Contains helpers
+13/61 Test #13: Center and Contains helpers ...................................................................   Passed    0.01 sec
+      Start 14: default menu state matches the Aegis reference
+14/61 Test #14: default menu state matches the Aegis reference ................................................   Passed    0.01 sec
+      Start 15: profile and tab names map to stable keys and display strings
+15/61 Test #15: profile and tab names map to stable keys and display strings ..................................   Passed    0.01 sec
+      Start 16: menu key labels and bindable set
+16/61 Test #16: menu key labels and bindable set ..............................................................   Passed    0.01 sec
+      Start 17: save and load roundtrip preserves every profile and field
+17/61 Test #17: save and load roundtrip preserves every profile and field .....................................   Passed    0.01 sec
+      Start 18: load reports missing files and rejects directories without changing state
+18/61 Test #18: load reports missing files and rejects directories without changing state .....................   Passed    0.01 sec
+      Start 19: load rejects invalid documents atomically
+19/61 Test #19: load rejects invalid documents atomically .....................................................   Passed    0.03 sec
+      Start 20: load snaps in-range off-step values half-up
+20/61 Test #20: load snaps in-range off-step values half-up ...................................................   Passed    0.02 sec
+      Start 21: save reports errors for invalid destinations without throwing
+21/61 Test #21: save reports errors for invalid destinations without throwing .................................   Passed    0.01 sec
+      Start 22: ResetTransients clears popup capture scroll and highlights the active profile
+22/61 Test #22: ResetTransients clears popup capture scroll and highlights the active profile .................   Passed    0.01 sec
+      Start 23: FitText truncates with ASCII ellipsis inside the width budget
+23/61 Test #23: FitText truncates with ASCII ellipsis inside the width budget .................................   Passed    0.02 sec
+      Start 24: TabButton reports one click on release and ignores disabled presses
+24/61 Test #24: TabButton reports one click on release and ignores disabled presses ...........................   Passed    0.02 sec
+      Start 25: ActionButton variants fire on release across the whole rect and honor disabled
+25/61 Test #25: ActionButton variants fire on release across the whole rect and honor disabled ................   Passed    0.02 sec
+      Start 26: IconButton reports one click and hover tooltip path is safe
+26/61 Test #26: IconButton reports one click and hover tooltip path is safe ...................................   Passed    0.02 sec
+      Start 27: PushMenuStyle and PopMenuStyle restore ImGui style state
+27/61 Test #27: PushMenuStyle and PopMenuStyle restore ImGui style state ......................................   Passed    0.02 sec
+      Start 28: ToggleRowHeight matches the responsive metric scale
+28/61 Test #28: ToggleRowHeight matches the responsive metric scale ...........................................   Passed    0.03 sec
+      Start 29: ToggleRow plain rows flip from label and switch areas
+29/61 Test #29: ToggleRow plain rows flip from label and switch areas .........................................   Passed    0.02 sec
+      Start 30: ToggleRow card variants click through the description and handle empty descriptions
+30/61 Test #30: ToggleRow card variants click through the description and handle empty descriptions ...........   Passed    0.02 sec
+      Start 31: SliderRow maps pointer clicks to snapped values and clamps edges
+31/61 Test #31: SliderRow maps pointer clicks to snapped values and clamps edges ..............................   Passed    0.02 sec
+      Start 32: SliderRow midpoint tie snaps up for the discrete distance slider
+32/61 Test #32: SliderRow midpoint tie snaps up for the discrete distance slider ..............................   Passed    0.02 sec
+      Start 33: SliderRow keyboard steps and drag frames update the value
+33/61 Test #33: SliderRow keyboard steps and drag frames update the value .....................................   Passed    0.02 sec
+      Start 34: SliderRow normalizes non-finite and degenerate inputs
+34/61 Test #34: SliderRow normalizes non-finite and degenerate inputs .........................................   Passed    0.02 sec
+      Start 35: Profile popup geometry matches the reference layout
+35/61 Test #35: Profile popup geometry matches the reference layout ...........................................   Passed    0.03 sec
+      Start 36: ProfileSelect opens a popup, highlights on hover, and selects with the mouse
+36/61 Test #36: ProfileSelect opens a popup, highlights on hover, and selects with the mouse ..................   Passed    0.02 sec
+      Start 37: ProfileSelect closes on Escape and outside clicks without changing selection
+37/61 Test #37: ProfileSelect closes on Escape and outside clicks without changing selection ..................   Passed    0.02 sec
+      Start 38: ProfileSelect supports keyboard highlight navigation and Enter selection
+38/61 Test #38: ProfileSelect supports keyboard highlight navigation and Enter selection ......................   Passed    0.02 sec
+      Start 39: ProfileSelect ignores clicks while disabled
+39/61 Test #39: ProfileSelect ignores clicks while disabled ...................................................   Passed    0.02 sec
+      Start 40: KeycapButton clicks once and handles capturing labels and disabled state
+40/61 Test #40: KeycapButton clicks once and handles capturing labels and disabled state ......................   Passed    0.02 sec
+      Start 41: RenderMenu draws the reference shell on the first frame
+41/61 Test #41: RenderMenu draws the reference shell on the first frame .......................................   Passed    0.02 sec
+      Start 42: Clicking tabs at reference coordinates updates the shell and resets scroll
+42/61 Test #42: Clicking tabs at reference coordinates updates the shell and resets scroll ....................   Passed    0.02 sec
+      Start 43: Toggles on Aim, Visuals, and Misc flip profile settings
+43/61 Test #43: Toggles on Aim, Visuals, and Misc flip profile settings .......................................   Passed    0.02 sec
+      Start 44: FOV slider drags, snaps, and responds to keyboard focus
+44/61 Test #44: FOV slider drags, snaps, and responds to keyboard focus .......................................   Passed    0.02 sec
+      Start 45: Profile dropdown selects Rust independently and Escape cancels
+45/61 Test #45: Profile dropdown selects Rust independently and Escape cancels ................................   Passed    0.02 sec
+      Start 46: Key capture rebinds, cancels, and clears when the overlay closes or unloads
+46/61 Test #46: Key capture rebinds, cancels, and clears when the overlay closes or unloads ...................   Passed    0.02 sec
+      Start 47: Config buttons and the close button fire actions once per click
+47/61 Test #47: Config buttons and the close button fire actions once per click ...............................   Passed    0.02 sec
+      Start 48: Hidden state returns no actions and draws only the hint pill
+48/61 Test #48: Hidden state returns no actions and draws only the hint pill ..................................   Passed    0.02 sec
+      Start 49: RenderMenu restores ImGui style, colors, and font state
+49/61 Test #49: RenderMenu restores ImGui style, colors, and font state .......................................   Passed    0.02 sec
+      Start 50: Overlong brand, version, and status text stays inside their slots
+50/61 Test #50: Overlong brand, version, and status text stays inside their slots .............................   Passed    0.03 sec
+      Start 51: StackedRow at 640x900 switches tabs and toggles controls
+51/61 Test #51: StackedRow at 640x900 switches tabs and toggles controls ......................................   Passed    0.02 sec
+      Start 52: StackedGrid at 440x640 uses 2x2 tabs and keeps actions working
+52/61 Test #52: StackedGrid at 440x640 uses 2x2 tabs and keeps actions working ................................   Passed    0.02 sec
+      Start 53: Short stacked viewports scroll with wheel, keys, scrollbar, and reset on tab or mode change
+53/61 Test #53: Short stacked viewports scroll with wheel, keys, scrollbar, and reset on tab or mode change ...   Passed    0.03 sec
+      Start 54: At 360x560 Config buttons wrap and all tab geometry stays inside window width
+54/61 Test #54: At 360x560 Config buttons wrap and all tab geometry stays inside window width .................   Passed    0.02 sec
+      Start 55: demo CLI defaults
+55/61 Test #55: demo CLI defaults .............................................................................   Passed    0.01 sec
+      Start 56: demo CLI parses supported flags in both value forms
+56/61 Test #56: demo CLI parses supported flags in both value forms ...........................................   Passed    0.01 sec
+      Start 57: demo CLI rejects invalid input
+57/61 Test #57: demo CLI rejects invalid input ................................................................   Passed    0.01 sec
+      Start 58: demo CLI validation enforces scale and responsive minimums
+58/61 Test #58: demo CLI validation enforces scale and responsive minimums ....................................   Passed    0.01 sec
+      Start 59: hotkey poll toggles once per press and rearms after release
+59/61 Test #59: hotkey poll toggles once per press and rearms after release ...................................   Passed    0.01 sec
+      Start 60: hotkey poll is suppressed while capturing and re-arms only after release
+60/61 Test #60: hotkey poll is suppressed while capturing and re-arms only after release ......................   Passed    0.01 sec
+      Start 61: hotkey poll ignores key-up transitions and capture without keys
+61/61 Test #61: hotkey poll ignores key-up transitions and capture without keys ...............................   Passed    0.01 sec
+
+100% tests passed out of 61
+
+Total Test time (real) =   1.07 sec

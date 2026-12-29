@@ -1,0 +1,12 @@
+PASS references: 1280x1024 and 640x900 sizes match
+PASS aim-1280x1024.png: window, palette, telemetry
+PASS visuals-1280x1024.png: window, palette, telemetry
+PASS misc-1280x1024.png: window, palette, telemetry
+PASS config-1280x1024.png: window, palette, telemetry
+PASS aim-640x900.png: window, palette, telemetry
+PASS aim-640x600.png: window, palette, telemetry, scrollbar
+PASS misc-440x640.png: window, palette, telemetry
+PASS config-360x560.png: window, palette, telemetry
+PASS aim-360x560.png: window, palette, telemetry, scrollbar
+PASS aim-1920x1536-scale15.png: window, palette, telemetry
+All visual checks passed
