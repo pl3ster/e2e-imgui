@@ -16,6 +16,7 @@ include(Dependencies)
 add_library(aegis_imgui STATIC
     src/theme.cpp
     src/layout.cpp
+    src/config.cpp
     src/fonts_data.cpp
 )
 target_include_directories(aegis_imgui PUBLIC include)
