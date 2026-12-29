@@ -428,7 +428,12 @@ bool SliderRow(const char* id, const char* label, float* value, float min, float
             assign(snap(lo + fraction * range));
         }
         if (state.focused && range > 0.0f && !state.held) {
-            // Sliders own Home/End while focused so ImGui navigation does not jump focus to the first or last item.
+            // Sliders own the arrow and Home/End keys while focused so ImGui navigation does not move focus
+            // away when a user is stepping the value with the keyboard.
+            ImGui::SetKeyOwner(ImGuiKey_UpArrow, state.id);
+            ImGui::SetKeyOwner(ImGuiKey_DownArrow, state.id);
+            ImGui::SetKeyOwner(ImGuiKey_LeftArrow, state.id);
+            ImGui::SetKeyOwner(ImGuiKey_RightArrow, state.id);
             ImGui::SetKeyOwner(ImGuiKey_Home, state.id);
             ImGui::SetKeyOwner(ImGuiKey_End, state.id);
             float next = *value;
@@ -618,7 +623,7 @@ bool ProfileSelect(const char* id, const Rect& rect, int* current, const char* c
                     highlighted = i;
                 }
                 const bool isCurrent = i == currentIndex;
-                if (hovered || held) {
+                if (hovered || held || i == highlighted) {
                     popupDrawList->AddRectFilled(bb.Min, bb.Max, color::kSurfaceHighest, 4.0f * s);
                 }
                 const char* rawItem = (items != nullptr && items[i] != nullptr) ? items[i] : "";

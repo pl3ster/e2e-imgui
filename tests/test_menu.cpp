@@ -229,6 +229,46 @@ TEST_CASE("FOV slider drags, snaps, and responds to keyboard focus") {
     CHECK(state.profiles[1] == aegis::ProfileSettings{});
 }
 
+TEST_CASE("Focused FOV slider keeps focus across repeated Up and Down steps") {
+    UiHarness harness(1.0f, 1280, 1024);
+    aegis::MenuState state;
+    const aegis::MenuFrame frame = Frame(1280, 1024);
+    const aegis::detail::PanelGeometry geometry = PanelFor(frame, aegis::Tab::Aim);
+    REQUIRE(geometry.sliderCount == 2);
+    const aegis::Rect fovRow = geometry.sliders[0];
+
+    // Click the track midpoint: FOV becomes 15.5 and the FOV slider keeps focus.
+    ClickMenu(harness, SliderPoint(fovRow, 0.5f), state, frame);
+    CHECK(state.profiles[0].fov == Approx(15.5f));
+    CHECK(state.profiles[0].smoothness == Approx(4.2f));
+
+    // Three Down presses must step FOV three times and never move focus to Smoothness or the rail.
+    PressMenuKey(harness, ImGuiKey_DownArrow, state, frame);
+    CHECK(state.profiles[0].fov == Approx(15.0f));
+    CHECK(state.profiles[0].smoothness == Approx(4.2f));
+    PressMenuKey(harness, ImGuiKey_DownArrow, state, frame);
+    CHECK(state.profiles[0].fov == Approx(14.5f));
+    CHECK(state.profiles[0].smoothness == Approx(4.2f));
+    PressMenuKey(harness, ImGuiKey_DownArrow, state, frame);
+    CHECK(state.profiles[0].fov == Approx(14.0f));
+    CHECK(state.profiles[0].smoothness == Approx(4.2f));
+
+    PressMenuKey(harness, ImGuiKey_UpArrow, state, frame);
+    CHECK(state.profiles[0].fov == Approx(14.5f));
+    CHECK(state.profiles[0].smoothness == Approx(4.2f));
+    PressMenuKey(harness, ImGuiKey_UpArrow, state, frame);
+    CHECK(state.profiles[0].fov == Approx(15.0f));
+    CHECK(state.profiles[0].smoothness == Approx(4.2f));
+
+    // Left and Right also keep focus on the slider.
+    PressMenuKey(harness, ImGuiKey_LeftArrow, state, frame);
+    CHECK(state.profiles[0].fov == Approx(14.5f));
+    PressMenuKey(harness, ImGuiKey_RightArrow, state, frame);
+    CHECK(state.profiles[0].fov == Approx(15.0f));
+    CHECK(state.profiles[0].smoothness == Approx(4.2f));
+    CHECK(state.profiles[0].visibilityCheck);
+}
+
 TEST_CASE("Profile dropdown selects Rust independently and Escape cancels") {
     UiHarness harness(1.0f, 1280, 1024);
     aegis::MenuState state;

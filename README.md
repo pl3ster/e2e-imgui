@@ -34,7 +34,7 @@ cmake --build build --config Release --target aegis_tests aegis_demo
 ctest --test-dir build -C Release --output-on-failure
 ```
 
-`aegis_tests` currently has 61 test cases covering theme loading, layout, presets, widgets, the menu shell, and demo CLI and hotkey logic.
+`aegis_tests` currently has 63 test cases covering theme loading, layout, presets, widgets, the menu shell, and demo CLI and hotkey logic.
 
 ## Run The Demo
 
@@ -193,7 +193,15 @@ python tools\visual_check.py --dir docs\screenshots
 
 `tools/visual_check.py` uses Pillow to detect each menu window's bounding box, confirm palette samples at reference parity sizes, check the telemetry dot and band, and confirm scrollbar thumbs at 640x600 and 360x560. It does not compare glyph anti-aliasing pixel by pixel.
 
-The test suite includes headless ImGui interaction tests for tabs, toggles, sliders (drag, keyboard, non-finite inputs), profile selection, key capture, close and unload during capture, hidden state, style restoration, long string truncation, wheel and PageDown scrolling, scrollbar dragging, layout mode reset, Config wrapping at 360x560, and scale parity at 1.5x.
+The test suite includes headless ImGui interaction tests for tabs, toggles, sliders (drag, keyboard focus retention across repeated Up/Down steps, non-finite inputs), profile selection and its keyboard highlight row, key capture, close and unload during capture, hidden state, style restoration, long string truncation, wheel and PageDown scrolling, scrollbar dragging, layout mode reset, Config wrapping at 360x560, and scale parity at 1.5x.
+
+Optional guarded desktop check on a 1920x1080 display after a Release build:
+
+```powershell
+python tools\interactive_smoke.py
+```
+
+It places the demo topmost temporarily, verifies the demo is under each click before sending it, checks the demo is foreground before key events, validates preset contents on disk, sweeps sizes 640x900 to 360x560 and back, minimizes and restores, and closes with `WM_CLOSE`.
 
 ## Limits
 

@@ -26,6 +26,25 @@ bool PressKey(UiHarness& harness, ImGuiKey key, Fn&& draw) {
     return result;
 }
 
+bool DrawDataHasColorInRect(const aegis::Rect& rect, ImU32 color) {
+    const ImDrawData* drawData = ImGui::GetDrawData();
+    if (drawData == nullptr) {
+        return false;
+    }
+    for (int listIndex = 0; listIndex < drawData->CmdListsCount; ++listIndex) {
+        const ImDrawList* list = drawData->CmdLists[listIndex];
+        for (int vertexIndex = 0; vertexIndex < list->VtxBuffer.Size; ++vertexIndex) {
+            const ImDrawVert& vertex = list->VtxBuffer[vertexIndex];
+            // Rows share their top and bottom edges exactly, so the far edges are exclusive.
+            if (vertex.col == color && vertex.pos.x >= rect.x && vertex.pos.x < rect.x + rect.w &&
+                vertex.pos.y >= rect.y && vertex.pos.y < rect.y + rect.h) {
+                return true;
+            }
+        }
+    }
+    return false;
+}
+
 } // namespace
 
 TEST_CASE("Profile popup geometry matches the reference layout") {
@@ -183,6 +202,39 @@ TEST_CASE("ProfileSelect supports keyboard highlight navigation and Enter select
     CHECK(changed);
     CHECK(current == 4);
     CHECK_FALSE(popupOpen);
+}
+
+TEST_CASE("ProfileSelect draws the keyboard highlight row without hover") {
+    UiHarness harness(1.0f);
+    const Rect select{100.0f, 100.0f, 159.0f, 26.0f};
+    int current = 0;
+    bool popupOpen = false;
+    int highlight = 0;
+    const auto draw = [&]() {
+        return aegis::widgets::ProfileSelect("profile", select, &current, kItems, 5, &popupOpen, &highlight);
+    };
+    harness.mouseTo(aegis::Center(select));
+    harness.frame([&](ImDrawList*) { draw(); });
+    ClickWidget(harness, aegis::Center(select), draw);
+    REQUIRE(popupOpen);
+
+    // Move the pointer away from the popup so no row is hovered.
+    harness.mouseTo(ImVec2(900.0f, 700.0f));
+    harness.frame([&](ImDrawList*) { draw(); });
+    harness.mouseTo(ImVec2(900.0f, 700.0f));
+    harness.frame([&](ImDrawList*) { draw(); });
+
+    harness.key(ImGuiKey_DownArrow, true);
+    harness.frame([&](ImDrawList*) { draw(); });
+    harness.key(ImGuiKey_DownArrow, false);
+    harness.frame([&](ImDrawList*) { draw(); });
+    REQUIRE(popupOpen);
+    CHECK(highlight == 1);
+
+    const Rect item0 = aegis::widgets::ProfilePopupItemRect(select, 0);
+    const Rect item1 = aegis::widgets::ProfilePopupItemRect(select, 1);
+    CHECK(DrawDataHasColorInRect(item1, aegis::color::kSurfaceHighest));
+    CHECK_FALSE(DrawDataHasColorInRect(item0, aegis::color::kSurfaceHighest));
 }
 
 TEST_CASE("ProfileSelect ignores clicks while disabled") {

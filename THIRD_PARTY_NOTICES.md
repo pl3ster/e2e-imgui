@@ -6,21 +6,24 @@ Aegis ImGui Template uses the following third-party software and assets.
 
 - Project: https://github.com/ocornut/imgui
 - Version: v1.91.9b, fetched through CMake FetchContent at configure time.
-- License: MIT.
-- Usage: immediate-mode GUI core, Win32 backend, D3D11 backend.
+- License: MIT. Copyright (c) 2014-2025 Omar Cornut.
+- Full license text: `third_party/licenses/imgui-LICENSE.txt`.
+- Usage: immediate-mode GUI core, Win32 backend, D3D11 backend. Statically linked into `aegis_imgui` and `aegis_demo`.
 
 ## nlohmann/json
 
 - Project: https://github.com/nlohmann/json
 - Version: v3.12.0, fetched through CMake FetchContent at configure time.
-- License: MIT.
-- Usage: preset JSON parsing, validation, and serialization.
+- License: MIT. Copyright (c) 2013-2025 Niels Lohmann.
+- Full license text: `third_party/licenses/nlohmann-json-LICENSE.txt`.
+- Usage: preset JSON parsing, validation, and serialization. Header-only, statically linked into `aegis_imgui` and `aegis_demo`.
 
 ## Catch2
 
 - Project: https://github.com/catchorg/Catch2
 - Version: v3.8.1, fetched through CMake FetchContent at configure time.
 - License: Boost Software License 1.0.
+- Full license text: `third_party/licenses/Catch2-LICENSE.txt`.
 - Usage: test executable only. Not linked into `aegis_imgui` or `aegis_demo`.
 
 ## Fonts (SIL Open Font License 1.1)
