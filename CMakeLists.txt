@@ -33,11 +33,12 @@ endif()
 add_executable(aegis_demo WIN32
     demo/main.cpp
     demo/app.cpp
+    demo/snapshot.cpp
     demo/win32_window.cpp
     demo/d3d11_renderer.cpp
 )
 target_include_directories(aegis_demo PRIVATE demo)
-target_link_libraries(aegis_demo PRIVATE aegis_imgui d3d11 d3dcompiler dxgi windowscodecs ole32)
+target_link_libraries(aegis_demo PRIVATE aegis_imgui d3d11 d3dcompiler dxgi gdiplus ole32)
 target_compile_definitions(aegis_demo PRIVATE WINVER=0x0A00 _WIN32_WINNT=0x0A00)
 if(MSVC)
     target_compile_options(aegis_demo PRIVATE /utf-8 /W4)

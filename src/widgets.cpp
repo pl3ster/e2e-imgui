@@ -100,7 +100,7 @@ bool TabButton(const char* id, const char* label, Icon icon, bool selected, cons
 
     const float textX = rect.x + padX + iconSize + gap;
     const float available = std::max(0.0f, rect.x + rect.w - padX - textX);
-    const float fontPx = 13.0f * s;
+    const float fontPx = LabelFontPx();
     const std::string shown = detail::FitText(fonts.label, fontPx, label, available);
     const ImVec2 textSize = fonts.label->CalcTextSizeA(fontPx, FLT_MAX, 0.0f, shown.c_str());
     detail::DrawText(state.drawList, fonts.label, fontPx,
@@ -159,7 +159,7 @@ bool ActionButton(const char* id, const char* label, ButtonVariant variant, cons
                                 Dimmed(borderColor, dim), radius, 0, border);
     }
 
-    const float fontPx = 13.0f * s;
+    const float fontPx = LabelFontPx();
     const float padX = 10.0f * s;
     const std::string shown = detail::FitText(fonts.label, fontPx, label, std::max(0.0f, rect.w - 2.0f * padX));
     detail::DrawTextCentered(state.drawList, fonts.label, fontPx, rect, textColor, shown.c_str());
@@ -231,7 +231,7 @@ bool KeycapButton(const char* id, const Rect& rect, bool capturing, const char* 
     state.drawList->AddRectFilled(ImVec2(rect.x, rect.y), ImVec2(rect.x + rect.w, rect.y + rect.h), fill, radius);
     state.drawList->AddRect(ImVec2(rect.x, rect.y), ImVec2(rect.x + rect.w, rect.y + rect.h), edge, radius, 0, border);
 
-    const float fontPx = 12.0f * s;
+    const float fontPx = MonoStrongFontPx();
     const ImU32 textColor =
         Dimmed(capturing ? color::kAccent : detail::Mix(color::kTextVariant, color::kText, state.hoverT), dim);
     const std::string shown = detail::FitText(fonts.monoStrong, fontPx, label != nullptr ? label : "",
@@ -315,8 +315,8 @@ bool ToggleRow(const char* id, const char* label, const char* description, bool*
 
     const float labelX = rect.x + padX;
     const float textWidth = std::max(0.0f, trackX - 8.0f * s - labelX);
-    const float labelPx = 13.0f * s;
-    const float descPx = 12.0f * s;
+    const float labelPx = BodyFontPx();
+    const float descPx = BodySmallFontPx();
     const float labelLineH = 18.0f * s;
     const float descLineH = 16.0f * s;
     const float lineGap = 2.0f * s;
@@ -458,8 +458,8 @@ bool SliderRow(const char* id, const char* label, float* value, float min, float
     const float current = value != nullptr && std::isfinite(*value) ? *value : lo;
     const float fraction = range > 0.0f ? std::clamp((current - lo) / range, 0.0f, 1.0f) : 0.0f;
 
-    const float labelPx = 13.0f * s;
-    const float monoPx = 12.0f * s;
+    const float labelPx = BodyFontPx();
+    const float monoPx = MonoFontPx();
     const float lineH = 18.0f * s;
 
     char number[32] = {};
@@ -477,11 +477,8 @@ bool SliderRow(const char* id, const char* label, float* value, float min, float
 
     const ImVec2 trackMin(trackX, trackY);
     const ImVec2 trackMax(trackX + trackW, trackY + trackH);
+    // The reference keeps the whole track neutral and uses cyan only for the thumb and value.
     state.drawList->AddRectFilled(trackMin, trackMax, Dimmed(color::kSurfaceHighest, dim), trackH * 0.5f);
-    if (fraction > 0.0f) {
-        state.drawList->AddRectFilled(trackMin, ImVec2(trackX + trackW * fraction, trackY + trackH),
-                                      Dimmed(color::kAccent, dim), trackH * 0.5f);
-    }
 
     const float thumbX = mapStart + fraction * std::max(0.0f, mapEnd - mapStart);
     const ImVec2 thumbCenter(thumbX, trackY + trackH * 0.5f);
@@ -562,7 +559,7 @@ bool ProfileSelect(const char* id, const Rect& rect, int* current, const char* c
     const float padX = 8.0f * s;
     const float iconSize = 14.0f * s;
     const float iconGap = 6.0f * s;
-    const float monoPx = 12.0f * s;
+    const float monoPx = MonoFontPx();
     const float textMax = std::max(0.0f, rect.w - 2.0f * padX - iconSize - iconGap);
     const char* rawCurrent = (count > 0 && items != nullptr && items[currentIndex] != nullptr) ? items[currentIndex] : "";
     const std::string shown = detail::FitText(fonts.mono, monoPx, rawCurrent, textMax);

@@ -4,7 +4,13 @@
 
 #include "aegis/theme.hpp"
 
+#include <cmath>
+
 namespace {
+
+long ExpectedRasterPx(double cssPx, double ratio, float scale) {
+    return std::lround(cssPx * ratio * static_cast<double>(scale));
+}
 
 struct ScopedContext {
     ScopedContext() {
@@ -36,13 +42,26 @@ void CheckFontSizes(float scale) {
     REQUIRE(fonts.mono != nullptr);
     REQUIRE(fonts.monoStrong != nullptr);
 
-    // ImGui stores fractional requested sizes floored to whole pixels (for example 22.5 -> 22).
-    CHECK(fonts.title->FontSize == Catch::Approx(15.0f * scale).margin(0.51f));
-    CHECK(fonts.body->FontSize == Catch::Approx(13.0f * scale).margin(0.51f));
-    CHECK(fonts.bodySmall->FontSize == Catch::Approx(12.0f * scale).margin(0.51f));
-    CHECK(fonts.label->FontSize == Catch::Approx(13.0f * scale).margin(0.51f));
-    CHECK(fonts.mono->FontSize == Catch::Approx(12.0f * scale).margin(0.51f));
-    CHECK(fonts.monoStrong->FontSize == Catch::Approx(12.0f * scale).margin(0.51f));
+    // Raster sizes are CSS em sizes scaled by each face's ascent/descent ratio so glyphs
+    // match the reference browser rendering at the same CSS pixel size.
+    const float titlePx = static_cast<float>(ExpectedRasterPx(15.0, 1.276, scale));
+    const float bodyPx = static_cast<float>(ExpectedRasterPx(13.0, 1.22, scale));
+    const float bodySmallPx = static_cast<float>(ExpectedRasterPx(12.0, 1.22, scale));
+    const float labelPx = static_cast<float>(ExpectedRasterPx(13.0, 1.22, scale));
+    const float monoPx = static_cast<float>(ExpectedRasterPx(12.0, 1.481, scale));
+    const float monoStrongPx = static_cast<float>(ExpectedRasterPx(12.0, 1.481, scale));
+    CHECK(fonts.title->FontSize == Catch::Approx(titlePx).margin(0.01f));
+    CHECK(fonts.body->FontSize == Catch::Approx(bodyPx).margin(0.01f));
+    CHECK(fonts.bodySmall->FontSize == Catch::Approx(bodySmallPx).margin(0.01f));
+    CHECK(fonts.label->FontSize == Catch::Approx(labelPx).margin(0.01f));
+    CHECK(fonts.mono->FontSize == Catch::Approx(monoPx).margin(0.01f));
+    CHECK(fonts.monoStrong->FontSize == Catch::Approx(monoStrongPx).margin(0.01f));
+    CHECK(aegis::TitleFontPx() == Catch::Approx(titlePx));
+    CHECK(aegis::BodyFontPx() == Catch::Approx(bodyPx));
+    CHECK(aegis::BodySmallFontPx() == Catch::Approx(bodySmallPx));
+    CHECK(aegis::LabelFontPx() == Catch::Approx(labelPx));
+    CHECK(aegis::MonoFontPx() == Catch::Approx(monoPx));
+    CHECK(aegis::MonoStrongFontPx() == Catch::Approx(monoStrongPx));
 }
 
 } // namespace

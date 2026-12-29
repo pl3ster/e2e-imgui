@@ -123,7 +123,7 @@ All geometry comes from `aegis::ComputeLayout` in logical px, rounded to whole I
 | Tab | transparent, textVariant text and icon | surfaceHigh fill, text text | accent fill, onAccent text and icon; focus ring | 45% opacity, no input |
 | ToggleRow Plain | 28 px row, transparent | surfaceHigh row fill | on: accent track, onAccent thumb at x+16; off: surfaceHighest track, border `#414B52`, textVariant thumb at x+3 | 45% opacity, no input |
 | ToggleRow Card | surface fill, border, 38 px or 54 px with description | borderHover, fill `#20262A` | same switch states | 45% opacity, no input |
-| SliderRow | label body, value mono accent, track 6 px surfaceHighest, accent fill, 12 px thumb with 2 px surfaceLow ring | thumb 14 px | drag or keyboard change, focus ring on row | n/a in v1 |
+| SliderRow | label body, value mono accent, 6 px surfaceHighest track with no fill, 12 px accent thumb with 2 px surfaceLow ring | thumb 14 px | drag or keyboard change, focus ring on row | n/a in v1 |
 | ActionButton | Primary accent/onAccent; Secondary surfaceHigh/text + border; Destructive errorContainer/onErrorContainer | Primary accentHover; Secondary surfaceHighest; Destructive 10% lighter | pressed darkens 8% | 45% opacity, no input |
 | IconButton | 32x32 surfaceHigh, border, textVariant icon | surfaceHighest fill, text icon | pressed surfaceHigh | 45% opacity |
 | KeycapButton | min 39x24, surfaceHigh, border, monoStrong textVariant | surfaceHighest, text text | capturing: accent border, label `PRESS KEY` | 45% opacity |

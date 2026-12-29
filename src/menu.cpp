@@ -153,7 +153,7 @@ void DrawPill(ImDrawList* drawList, const Rect& anchor, float viewportRight, con
               float scale) {
     const Fonts& fonts = GetFonts();
     const float height = anchor.h;
-    const float fontPx = 12.0f * scale;
+    const float fontPx = MonoFontPx();
     const float padX = 12.0f * scale;
     const float dot = 8.0f * scale;
     const float gap = 12.0f * scale;
@@ -249,7 +249,7 @@ ImU32 StatusToneColor(StatusTone tone) {
 std::array<float, kConfigButtonCount> MeasureConfigButtonWidths() {
     const float scale = UiScale();
     const Fonts& fonts = GetFonts();
-    const float fontPx = 13.0f * scale;
+    const float fontPx = LabelFontPx();
     std::array<float, kConfigButtonCount> widths{};
     for (int i = 0; i < kConfigButtonCount; ++i) {
         const float textWidth = TextWidth(fonts.label, fontPx, kConfigLabels[i]);
@@ -385,7 +385,7 @@ Rect KeycapRect(const Layout& layout, bool capturing) {
         return layout.keycap;
     }
     const float s = UiScale();
-    const float textWidth = TextWidth(GetFonts().monoStrong, 12.0f * s, "PRESS KEY");
+    const float textWidth = TextWidth(GetFonts().monoStrong, MonoStrongFontPx(), "PRESS KEY");
     const float width = std::max(layout.keycap.w, std::ceil(textWidth + 16.0f * s));
     return Rect{layout.keycap.x + layout.keycap.w - width, layout.keycap.y, width, layout.keycap.h};
 }
@@ -406,8 +406,7 @@ std::string HintText(int menuToggleKey) {
 }
 
 std::string HeaderTitleText(Tab tab, float maxWidth) {
-    const float s = UiScale();
-    return FitText(GetFonts().title, 15.0f * s, TabTitle(tab), maxWidth);
+    return FitText(GetFonts().title, TitleFontPx(), TabTitle(tab), maxWidth);
 }
 
 ChromeText FitChromeText(const MenuFrame& frame, const MenuState& state, const Layout& layout) {
@@ -421,14 +420,16 @@ ChromeText FitChromeText(const MenuFrame& frame, const MenuState& state, const L
                                 ? layout.rail.x + layout.rail.w - border - 16.0f * s
                                 : layout.rail.x + layout.rail.w - 16.0f * s;
     const float brandMax = std::max(0.0f, railRight - brandTextX);
-    out.brand = FitText(fonts.title, 15.0f * s, frame.brand != nullptr ? frame.brand : "", brandMax);
+    const float titlePx = TitleFontPx();
+    const float monoPx = MonoStrongFontPx();
+    out.brand = FitText(fonts.title, titlePx, frame.brand != nullptr ? frame.brand : "", brandMax);
 
     const float footerContent = std::max(0.0f, layout.footer.w - 48.0f * s);
     const float versionSlot = std::min(90.0f * s, footerContent * 0.45f);
-    out.version = FitText(fonts.monoStrong, 12.0f * s, frame.version != nullptr ? frame.version : "", versionSlot);
-    const float versionWidth = TextWidth(fonts.monoStrong, 12.0f * s, out.version.c_str());
+    out.version = FitText(fonts.monoStrong, monoPx, frame.version != nullptr ? frame.version : "", versionSlot);
+    const float versionWidth = TextWidth(fonts.monoStrong, monoPx, out.version.c_str());
     const float statusSlot = std::max(0.0f, footerContent - versionWidth - 12.0f * s);
-    out.status = FitText(fonts.monoStrong, 12.0f * s, state.statusText.c_str(), statusSlot);
+    out.status = FitText(fonts.monoStrong, monoPx, state.statusText.c_str(), statusSlot);
     return out;
 }
 
@@ -490,7 +491,7 @@ MenuActions RenderMenu(MenuState& state, const MenuFrame& frame) {
     DrawIcon(drawList, Icon::Terminal, Center(layout.brand), layout.brand.w, color::kAccent, 1.6f * s);
     if (!chrome.brand.empty()) {
         const float lineHeight = 20.0f * s;
-        const float titlePx = 15.0f * s;
+        const float titlePx = TitleFontPx();
         detail::DrawText(drawList, fonts.title, titlePx,
                          ImVec2(layout.brand.x + layout.brand.w + 8.0f * s,
                                 layout.brand.y + (layout.brand.h - lineHeight) * 0.5f + (lineHeight - titlePx) * 0.5f),
@@ -512,7 +513,7 @@ MenuActions RenderMenu(MenuState& state, const MenuFrame& frame) {
 
     // Profile label and selector.
     if (layout.profileLabel.w > 0.0f && layout.profileLabel.h > 0.0f) {
-        const float labelPx = 12.0f * s;
+        const float labelPx = MonoStrongFontPx();
         const std::string shownLabel =
             detail::FitText(fonts.monoStrong, labelPx, "GAME PROFILE", std::max(0.0f, layout.profileLabel.w - 8.0f * s));
         detail::DrawTrackedText(drawList, fonts.monoStrong, labelPx,
@@ -593,7 +594,7 @@ MenuActions RenderMenu(MenuState& state, const MenuFrame& frame) {
     const float titleMax = std::max(0.0f, keycapRect.x - 12.0f * s - layout.headerTitle.x);
     const std::string title = detail::HeaderTitleText(state.tab, titleMax);
     if (!title.empty() && layout.headerTitle.h > 0.0f) {
-        const float titlePx = 15.0f * s;
+        const float titlePx = TitleFontPx();
         detail::DrawText(drawList, fonts.title, titlePx,
                          ImVec2(layout.headerTitle.x,
                                 layout.headerTitle.y + (layout.headerTitle.h - titlePx) * 0.5f),
@@ -789,7 +790,7 @@ MenuActions RenderMenu(MenuState& state, const MenuFrame& frame) {
     // Footer.
     if (layout.footer.w > 0.0f && layout.footer.h > 0.0f) {
         const float padX = 24.0f * s;
-        const float footerPx = 12.0f * s;
+        const float footerPx = MonoStrongFontPx();
         const float lineHeight = 14.0f * s;
         const float textY = layout.footer.y + (layout.footer.h - lineHeight) * 0.5f + (lineHeight - footerPx) * 0.5f;
         detail::DrawText(drawList, fonts.monoStrong, footerPx, ImVec2(layout.footer.x + padX, textY), color::kOutline,

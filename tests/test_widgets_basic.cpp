@@ -61,22 +61,22 @@ TEST_CASE("FitText truncates with ASCII ellipsis inside the width budget") {
     const ImFont* mono = aegis::GetFonts().monoStrong;
     REQUIRE(mono != nullptr);
     const std::string longText(200, 'X');
-    const std::string fitted = aegis::detail::FitText(aegis::GetFonts().monoStrong, 12.0f, longText.c_str(), 150.0f);
+    const std::string fitted = aegis::detail::FitText(aegis::GetFonts().monoStrong, aegis::MonoStrongFontPx(), longText.c_str(), 150.0f);
     CHECK(fitted.size() < longText.size());
     CHECK(fitted.size() >= 3);
     CHECK(fitted.substr(fitted.size() - 3) == "...");
-    CHECK(aegis::detail::TextWidth(aegis::GetFonts().monoStrong, 12.0f, fitted.c_str()) <= 150.0f);
+    CHECK(aegis::detail::TextWidth(aegis::GetFonts().monoStrong, aegis::MonoStrongFontPx(), fitted.c_str()) <= 150.0f);
     CHECK(fitted.find("\xE2\x80\x94") == std::string::npos);
 
     const std::string shortText = "CS:GO · READY";
-    CHECK(aegis::detail::FitText(aegis::GetFonts().monoStrong, 12.0f, shortText.c_str(), 400.0f) == shortText);
-    CHECK(aegis::detail::FitText(aegis::GetFonts().monoStrong, 12.0f, "", 100.0f).empty());
-    CHECK(aegis::detail::FitText(aegis::GetFonts().monoStrong, 12.0f, nullptr, 100.0f).empty());
-    CHECK(aegis::detail::FitText(aegis::GetFonts().monoStrong, 12.0f, "abc", 0.0f).empty());
+    CHECK(aegis::detail::FitText(aegis::GetFonts().monoStrong, aegis::MonoStrongFontPx(), shortText.c_str(), 400.0f) == shortText);
+    CHECK(aegis::detail::FitText(aegis::GetFonts().monoStrong, aegis::MonoStrongFontPx(), "", 100.0f).empty());
+    CHECK(aegis::detail::FitText(aegis::GetFonts().monoStrong, aegis::MonoStrongFontPx(), nullptr, 100.0f).empty());
+    CHECK(aegis::detail::FitText(aegis::GetFonts().monoStrong, aegis::MonoStrongFontPx(), "abc", 0.0f).empty());
 
     // Truncation never splits a UTF-8 sequence (middle dot is two bytes).
     const std::string fittedUtf8 =
-        aegis::detail::FitText(aegis::GetFonts().monoStrong, 12.0f, "CS:GO · READY · EXTRA", 88.0f);
+        aegis::detail::FitText(aegis::GetFonts().monoStrong, aegis::MonoStrongFontPx(), "CS:GO · READY · EXTRA", 88.0f);
     CHECK(fittedUtf8.size() >= 3);
     CHECK(fittedUtf8.substr(fittedUtf8.size() - 3) == "...");
     const std::size_t dot = fittedUtf8.find("\xC2\xB7");

@@ -77,14 +77,17 @@ void RunLongStringCase(int width, int height) {
                                 ? layout.rail.x + layout.rail.w - border - 16.0f * s
                                 : layout.rail.x + layout.rail.w - 16.0f * s;
     const float brandSlot = railRight - (layout.brand.x + layout.brand.w + 8.0f * s);
-    CHECK(aegis::detail::TextWidth(fonts.title, 15.0f * s, chrome.brand.c_str()) <= brandSlot + 0.01f);
+    CHECK(aegis::detail::TextWidth(fonts.title, aegis::TitleFontPx(), chrome.brand.c_str()) <= brandSlot + 0.01f);
 
     const float footerContent = layout.footer.w - 48.0f * s;
     const float versionSlot = std::min(90.0f * s, footerContent * 0.45f);
-    CHECK(aegis::detail::TextWidth(fonts.monoStrong, 12.0f * s, chrome.version.c_str()) <= versionSlot + 0.01f);
+    CHECK(aegis::detail::TextWidth(fonts.monoStrong, aegis::MonoStrongFontPx(), chrome.version.c_str()) <=
+          versionSlot + 0.01f);
     const float statusSlot =
-        footerContent - aegis::detail::TextWidth(fonts.monoStrong, 12.0f * s, chrome.version.c_str()) - 12.0f * s;
-    CHECK(aegis::detail::TextWidth(fonts.monoStrong, 12.0f * s, chrome.status.c_str()) <= statusSlot + 0.01f);
+        footerContent -
+        aegis::detail::TextWidth(fonts.monoStrong, aegis::MonoStrongFontPx(), chrome.version.c_str()) - 12.0f * s;
+    CHECK(aegis::detail::TextWidth(fonts.monoStrong, aegis::MonoStrongFontPx(), chrome.status.c_str()) <=
+          statusSlot + 0.01f);
 
     const aegis::MenuActions actions = RunFrame(harness, state, frame);
     CHECK(IsEmpty(actions));

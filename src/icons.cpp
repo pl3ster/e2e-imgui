@@ -33,9 +33,11 @@ void DrawIcon(ImDrawList* drawList, Icon icon, ImVec2 center, float size, ImU32 
 
     switch (icon) {
         case Icon::Terminal: {
+            drawList->AddRect(At(center, half, -0.44f, -0.36f), At(center, half, 0.44f, 0.36f), color, half * 0.16f, 0,
+                              thickness);
             Stroke(drawList, center, half, color, thickness,
-                   {ImVec2(-0.40f, -0.30f), ImVec2(-0.08f, 0.00f), ImVec2(-0.40f, 0.30f)});
-            drawList->AddLine(At(center, half, 0.08f, 0.32f), At(center, half, 0.42f, 0.32f), color, thickness);
+                   {ImVec2(-0.24f, -0.14f), ImVec2(-0.06f, 0.00f), ImVec2(-0.24f, 0.14f)});
+            drawList->AddLine(At(center, half, 0.04f, 0.17f), At(center, half, 0.26f, 0.17f), color, thickness);
             break;
         }
         case Icon::Aim: {

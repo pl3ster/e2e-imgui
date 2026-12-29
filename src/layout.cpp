@@ -51,6 +51,12 @@ float Px(float logical, float scale) {
     return static_cast<float>(std::llround(static_cast<double>(logical) * static_cast<double>(scale)));
 }
 
+// Floors chrome heights so rounded header/footer sizes never steal the fraction of a
+// pixel that panel content needs at fractional uiScale values.
+float PxFloor(float logical, float scale) {
+    return static_cast<float>(std::floor(static_cast<double>(logical) * static_cast<double>(scale) + 1e-6));
+}
+
 Rect MakeRect(float x, float y, float w, float h) {
     return Rect{x, y, std::max(0.0f, w), std::max(0.0f, h)};
 }
@@ -192,8 +198,8 @@ Layout ComputeLayout(const MenuFrame& frame, float contentHeight, float uiScale)
     const Rect inner = MakeRect(out.window.x + border, out.window.y + border, out.window.w - 2.0f * border,
                                 out.window.h - 2.0f * border);
 
-    const float headerH = std::min(inner.h, Px(kHeaderH, scale));
-    const float footerH = std::min(std::max(0.0f, inner.h - headerH), Px(kFooterH, scale));
+    const float headerH = std::min(inner.h, PxFloor(kHeaderH, scale));
+    const float footerH = std::min(std::max(0.0f, inner.h - headerH), PxFloor(kFooterH, scale));
 
     if (mode == LayoutMode::Sidebar) {
         const float railW = std::min(inner.w, Px(kSidebarW, scale));

@@ -49,6 +49,15 @@ bool Initialize(const InitOptions& options = {});
 float UiScale();
 const Fonts& GetFonts();
 
+// Pixel sizes the fonts are rasterized at. These account for each face's ascent/descent
+// ratio so glyphs match the CSS pixel sizes of the design (for example 13 px body text).
+float TitleFontPx();
+float BodyFontPx();
+float BodySmallFontPx();
+float LabelFontPx();
+float MonoFontPx();
+float MonoStrongFontPx();
+
 // Scoped ImGui style for Aegis popups and tooltips. Always pair Push with Pop.
 void PushMenuStyle();
 void PopMenuStyle();
