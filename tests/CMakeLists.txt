@@ -4,6 +4,7 @@ add_executable(aegis_tests
     test_config.cpp
     test_widgets_basic.cpp
     test_widgets_input.cpp
+    test_widgets_popup.cpp
 )
 target_link_libraries(aegis_tests PRIVATE aegis_imgui Catch2::Catch2WithMain)
 target_include_directories(aegis_tests PRIVATE ${CMAKE_SOURCE_DIR}/src)

@@ -210,6 +210,43 @@ bool IconButton(const char* id, Icon icon, const Rect& rect, const char* tooltip
     return state.pressed;
 }
 
+bool KeycapButton(const char* id, const Rect& rect, bool capturing, const char* label) {
+    ItemState state = BeginItem(id, rect);
+    if (!state.added) {
+        return false;
+    }
+    const Fonts& fonts = GetFonts();
+    const float s = state.scale;
+    const float dim = state.disabled ? 0.45f : 1.0f;
+    const float radius = 6.0f * s;
+    const float border = std::max(1.0f, std::round(s));
+
+    ImU32 base = detail::Mix(color::kSurfaceHigh, color::kSurfaceHighest, state.hoverT);
+    if (state.held) {
+        base = PressDarken(base);
+    }
+    const ImU32 fill = Dimmed(base, dim);
+    const ImU32 edge = Dimmed(capturing ? color::kAccent : detail::Mix(color::kOutlineVariant, color::kBorderHover, state.hoverT),
+                              dim);
+    state.drawList->AddRectFilled(ImVec2(rect.x, rect.y), ImVec2(rect.x + rect.w, rect.y + rect.h), fill, radius);
+    state.drawList->AddRect(ImVec2(rect.x, rect.y), ImVec2(rect.x + rect.w, rect.y + rect.h), edge, radius, 0, border);
+
+    const float fontPx = 12.0f * s;
+    const ImU32 textColor =
+        Dimmed(capturing ? color::kAccent : detail::Mix(color::kTextVariant, color::kText, state.hoverT), dim);
+    const std::string shown = detail::FitText(fonts.monoStrong, fontPx, label != nullptr ? label : "",
+                                              std::max(0.0f, rect.w - 10.0f * s));
+    detail::DrawTextCentered(state.drawList, fonts.monoStrong, fontPx, rect, textColor, shown.c_str());
+
+    if (state.showFocus) {
+        detail::DrawFocusRing(state.drawList, rect, radius, s);
+    }
+    if (state.hovered && !state.disabled) {
+        ImGui::SetMouseCursor(ImGuiMouseCursor_Hand);
+    }
+    return state.pressed;
+}
+
 float ToggleRowHeight(ToggleRowStyle style, bool hasDescription) {
     const float logical = style == ToggleRowStyle::Plain ? 28.0f : (hasDescription ? 54.0f : 38.0f);
     return static_cast<float>(std::llround(static_cast<double>(logical) * static_cast<double>(UiScale())));
@@ -454,6 +491,182 @@ bool SliderRow(const char* id, const char* label, float* value, float min, float
     }
     if (state.hovered && !state.disabled) {
         ImGui::SetMouseCursor(ImGuiMouseCursor_Hand);
+    }
+    return changed;
+}
+
+Rect ProfilePopupBounds(const Rect& selectRect, int itemCount) {
+    const float s = UiScale();
+    const float pad = std::round(6.0f * s);
+    const float gap = std::round(4.0f * s);
+    const float itemHeight = std::round(28.0f * s);
+    const int count = std::max(0, itemCount);
+    return Rect{selectRect.x, selectRect.y + selectRect.h + gap, selectRect.w,
+                pad * 2.0f + itemHeight * static_cast<float>(count)};
+}
+
+Rect ProfilePopupItemRect(const Rect& selectRect, int itemIndex) {
+    const float s = UiScale();
+    const float pad = std::round(6.0f * s);
+    const float gap = std::round(4.0f * s);
+    const float itemHeight = std::round(28.0f * s);
+    return Rect{selectRect.x + pad, selectRect.y + selectRect.h + gap + pad + itemHeight * static_cast<float>(itemIndex),
+                std::max(0.0f, selectRect.w - 2.0f * pad), itemHeight};
+}
+
+bool ProfileSelect(const char* id, const Rect& rect, int* current, const char* const* items, int itemCount,
+                   bool* popupOpen, int* highlight) {
+    ItemState state = BeginItem(id, rect);
+    if (!state.added) {
+        return false;
+    }
+
+    const Fonts& fonts = GetFonts();
+    const float s = state.scale;
+    const float dim = state.disabled ? 0.45f : 1.0f;
+    const float radius = 6.0f * s;
+    const float border = std::max(1.0f, std::round(s));
+    const int count = std::max(0, itemCount);
+    const int currentIndex = (current != nullptr && count > 0) ? std::clamp(*current, 0, count - 1) : 0;
+    bool open = popupOpen != nullptr && *popupOpen;
+    int highlighted = highlight != nullptr ? *highlight : currentIndex;
+    highlighted = count > 0 ? std::clamp(highlighted, 0, count - 1) : 0;
+    bool changed = false;
+
+    ImGui::PushID(id);
+    const ImGuiID popupId = ImGui::GetID("profile_popup");
+    if (state.pressed && !state.disabled) {
+        if (open) {
+            ImGui::ClosePopupToLevel(0, true);
+            open = false;
+        } else {
+            ImGui::OpenPopup(popupId);
+            open = true;
+            highlighted = currentIndex;
+        }
+    }
+
+    const ImVec2 minimum(rect.x, rect.y);
+    const ImVec2 maximum(rect.x + rect.w, rect.y + rect.h);
+    ImU32 base = detail::Mix(color::kSurfaceHigh, color::kSurfaceHighest, state.hoverT);
+    if (state.held) {
+        base = PressDarken(base);
+    }
+    const ImU32 edge = open ? color::kAccent : detail::Mix(color::kOutlineVariant, color::kBorderHover, state.hoverT);
+    state.drawList->AddRectFilled(minimum, maximum, Dimmed(base, dim), radius);
+    state.drawList->AddRect(minimum, maximum, Dimmed(edge, dim), radius, 0, border);
+
+    const float padX = 8.0f * s;
+    const float iconSize = 14.0f * s;
+    const float iconGap = 6.0f * s;
+    const float monoPx = 12.0f * s;
+    const float textMax = std::max(0.0f, rect.w - 2.0f * padX - iconSize - iconGap);
+    const char* rawCurrent = (count > 0 && items != nullptr && items[currentIndex] != nullptr) ? items[currentIndex] : "";
+    const std::string shown = detail::FitText(fonts.mono, monoPx, rawCurrent, textMax);
+    const ImVec2 shownSize = fonts.mono->CalcTextSizeA(monoPx, FLT_MAX, 0.0f, shown.c_str());
+    detail::DrawText(state.drawList, fonts.mono, monoPx,
+                     ImVec2(rect.x + padX, rect.y + (rect.h - shownSize.y) * 0.5f), Dimmed(color::kAccent, dim),
+                     shown.c_str());
+    const ImVec2 chevronCenter(rect.x + rect.w - padX - iconSize * 0.5f, rect.y + rect.h * 0.5f);
+    DrawIcon(state.drawList, Icon::ChevronDown, chevronCenter, iconSize,
+             Dimmed(detail::Mix(color::kTextVariant, color::kText, state.hoverT), dim), 1.5f * s);
+
+    if (state.showFocus) {
+        detail::DrawFocusRing(state.drawList, rect, radius, s);
+    }
+    if (state.hovered && !state.disabled) {
+        ImGui::SetMouseCursor(ImGuiMouseCursor_Hand);
+    }
+
+    if (count > 0) {
+        const Rect bounds = ProfilePopupBounds(rect, count);
+        PushMenuStyle();
+        ImGui::SetNextWindowPos(ImVec2(bounds.x, bounds.y));
+        ImGui::SetNextWindowSize(ImVec2(bounds.w, bounds.h));
+        const ImGuiWindowFlags popupFlags = ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoResize |
+                                            ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoSavedSettings |
+                                            ImGuiWindowFlags_NoScrollbar | ImGuiWindowFlags_NoScrollWithMouse |
+                                            ImGuiWindowFlags_NoNav;
+        if (ImGui::BeginPopup("profile_popup", popupFlags)) {
+            open = true;
+            ImDrawList* popupDrawList = ImGui::GetWindowDrawList();
+            bool closePopup = false;
+            if (ImGui::IsKeyPressed(ImGuiKey_Escape, false)) {
+                closePopup = true;
+            } else {
+                if (ImGui::IsKeyPressed(ImGuiKey_DownArrow, true)) {
+                    highlighted = (highlighted + 1) % count;
+                }
+                if (ImGui::IsKeyPressed(ImGuiKey_UpArrow, true)) {
+                    highlighted = (highlighted + count - 1) % count;
+                }
+            }
+
+            int pressedIndex = -1;
+            const float itemPadX = 6.0f * s;
+            for (int i = 0; i < count; ++i) {
+                const Rect itemRect = ProfilePopupItemRect(rect, i);
+                const ImGuiID itemId = ImGui::GetID(("profile_item_" + std::to_string(i)).c_str());
+                const ImRect bb(ImVec2(itemRect.x, itemRect.y), ImVec2(itemRect.x + itemRect.w, itemRect.y + itemRect.h));
+                if (!ImGui::ItemAdd(bb, itemId)) {
+                    continue;
+                }
+                bool hovered = false;
+                bool held = false;
+                const bool pressed = ImGui::ButtonBehavior(bb, itemId, &hovered, &held);
+                if (hovered) {
+                    highlighted = i;
+                }
+                const bool isCurrent = i == currentIndex;
+                if (hovered || held) {
+                    popupDrawList->AddRectFilled(bb.Min, bb.Max, color::kSurfaceHighest, 4.0f * s);
+                }
+                const char* rawItem = (items != nullptr && items[i] != nullptr) ? items[i] : "";
+                const std::string shownItem =
+                    detail::FitText(fonts.mono, monoPx, rawItem, std::max(0.0f, itemRect.w - 2.0f * itemPadX));
+                const ImVec2 itemSize = fonts.mono->CalcTextSizeA(monoPx, FLT_MAX, 0.0f, shownItem.c_str());
+                detail::DrawText(popupDrawList, fonts.mono, monoPx,
+                                 ImVec2(itemRect.x + itemPadX, itemRect.y + (itemRect.h - itemSize.y) * 0.5f),
+                                 isCurrent ? color::kAccent : color::kText, shownItem.c_str());
+                if (pressed) {
+                    pressedIndex = i;
+                }
+            }
+
+            const bool enter = ImGui::IsKeyPressed(ImGuiKey_Enter, false) ||
+                               ImGui::IsKeyPressed(ImGuiKey_KeypadEnter, false);
+            if (pressedIndex < 0 && enter && highlighted >= 0 && highlighted < count) {
+                pressedIndex = highlighted;
+            }
+            if (pressedIndex >= 0 && pressedIndex < count) {
+                if (pressedIndex != currentIndex) {
+                    if (current != nullptr) {
+                        *current = pressedIndex;
+                    }
+                    changed = true;
+                }
+                highlighted = pressedIndex;
+                closePopup = true;
+            }
+            if (closePopup) {
+                ImGui::CloseCurrentPopup();
+                open = false;
+            }
+            ImGui::EndPopup();
+        } else {
+            open = false;
+        }
+        PopMenuStyle();
+    } else {
+        open = false;
+    }
+
+    ImGui::PopID();
+    if (popupOpen != nullptr) {
+        *popupOpen = open;
+    }
+    if (highlight != nullptr) {
+        *highlight = highlighted;
     }
     return changed;
 }
